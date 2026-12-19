@@ -110,6 +110,7 @@ The landing page for CCAR-F is https://anthropic-partners.skilljar.com/claude-ce
 
 4. **Community practice sets (unofficial, links only).** These are third-party, not written or reviewed by Anthropic, and not verified for accuracy against the current exam guides. Use them as extra practice only, after the official guide.
    - CCA Foundations practice exam by GitHub user OlivierAlter (no license stated; last updated March 2026, before exam guide v1.0): https://github.com/OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam
+   - claudecerts.ai, free study guides, cheat sheets, study plans and a glossary for all five exams, with original practice questions (unofficial, links only, maintained by the person who proposed this line; every fact links to the official exam guide): https://claudecerts.ai
 
 ---
 
