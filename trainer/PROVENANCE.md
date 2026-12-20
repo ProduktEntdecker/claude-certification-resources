@@ -164,6 +164,11 @@ Each rewrite keeps the scenario and the first correct option as the only correct
 
 d4-mr-002 (silent prompt-cache invalidators) and d4-mc-029 (ordering a prompt for cache hits) test prompt caching details, which the CCAR-F guide lists as out of scope ("beyond knowing it exists"). Both stay in the file, carry the tag 'out of scope: prompt caching details (CCAR-F guide 1.2)' instead of a task tag, and d4-mr-002 stays a multiple-response item.
 
+### Review fixes before merge
+
+- d3-mc-048: option B now proposes "tests/**/*.ts" together with "**/*.test.ts", and the explanation says why. The first draft suggested only "**/*.test.ts", which would have stopped covering tests/cart.ts from the scenario (found in the automated pull request review).
+- Retired ids (the ten multiple-response items above): trainer/index.html now drops retired questions from an unfinished saved mock exam instead of discarding the whole exam, so returning learners can still resume and submit it.
+
 ### Retagging
 
 The task tags of the 1.0.0 file used the author's own task numbering in domains 3 and 4, which did not match the guide. All task tags now follow the task statements of CCAR-F guide 1.2; question text, options and answers of these items are unchanged.

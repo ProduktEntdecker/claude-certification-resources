@@ -4097,7 +4097,7 @@
         },
         {
           "key": "B",
-          "text": "Change the glob so it matches test files at any depth, for example \"**/*.test.ts\"."
+          "text": "Extend the paths list so it covers test files at any depth, for example \"tests/**/*.ts\" and \"**/*.test.ts\"."
         },
         {
           "key": "C",
@@ -4111,7 +4111,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "The pattern only matches files directly inside tests/. A recursive glob matches nested and colocated test files. Option A loads test rules for every task, C has no effect on matching, and D duplicates configuration across folders.",
+      "explanation": "The pattern only matches files directly inside tests/. Recursive globs for the tests folder and for colocated *.test.ts files keep tests/cart.ts covered and add the nested and colocated files. Option A loads test rules for every task, C has no effect on matching, and D duplicates configuration across folders.",
       "difficulty": "medium",
       "tags": [
         "task 3.3",
