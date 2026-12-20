@@ -2,7 +2,7 @@
 
 > Practice questions written by Florian Steiner for learning. Not affiliated with, endorsed by, or derived from the Anthropic certification exam.
 
-170 scenario-based practice questions for the five domains of the Claude Certified Architect Foundations (CCAR-F) exam guide (link and retrieval date in [README, section 7](../README.md#7-sources)), plus a trainer page that runs in any browser without installation. Shared with participants of the session "Claude Certification Programme for Partners", Barcelona, 23 September 2026.
+181 scenario-based practice questions for the five domains of the Claude Certified Architect Foundations (CCAR-F) exam guide, tagged by the task statements of guide version 1.2 (link and retrieval date in [README, section 2](../README.md#2-the-five-certifications)), plus a trainer page that runs in any browser without installation. Shared with participants of the session "Claude Certification Programme for Partners", Barcelona, 23 September 2026.
 
 ## Files
 
@@ -31,7 +31,7 @@ If `questions.json` cannot be read, the page falls back to the embedded copy. Ed
 ### Modes
 
 - **Practice by domain.** Pick one or more domains, optionally only unanswered questions or those you got wrong last time. After each answer you see whether it was right, the correct answer, and the explanation.
-- **Mock exam.** N random questions (default 60) with a 120-minute timer, no feedback until you submit. By default the draw is balanced by domain share (27, 18, 20, 20, 15 percent). You get a score, a per-domain breakdown, and a review of every wrong or unanswered question, and can practice those again. An unfinished mock exam is saved and can be resumed.
+- **Mock exam.** N random questions (default 60) with a 120-minute timer, no feedback until you submit. By default the draw is balanced by domain share (27, 18, 20, 20, 15 percent). You get a score, a per-domain breakdown, and a review of every wrong or unanswered question, and can practice those again. Items tagged as out of scope are left out of the draw. An unfinished mock exam is saved and can be resumed; questions retired in a newer question file are dropped from it.
 - **Progress.** Answer history and recent mock results are stored in your browser's localStorage only. Nothing leaves your device. Use Reset progress to clear it.
 
 Keyboard: `1` to `4` or `A` to `D` choose an answer, `Enter` checks or moves on, `N` next, `P` previous and `F` flag (mock exam). Options keep their letters when shuffled, so the letters in an explanation always match what you see.
@@ -40,14 +40,14 @@ Keyboard: `1` to `4` or `A` to `D` choose an answer, `Enter` checks or moves on,
 
 | Domain | Questions |
 |---|---:|
-| Agentic Architecture & Orchestration | 38 |
-| Tool Design & MCP Integration | 32 |
-| Claude Code Configuration & Workflows | 39 |
-| Prompt Engineering & Structured Output | 33 |
-| Context Management & Reliability | 28 |
-| **Total** | **170** |
+| Agentic Architecture & Orchestration | 41 |
+| Tool Design & MCP Integration | 34 |
+| Claude Code Configuration & Workflows | 41 |
+| Prompt Engineering & Structured Output | 34 |
+| Context Management & Reliability | 31 |
+| **Total** | **181** |
 
-159 single-choice and 11 multiple-response items. Ids come from the author's source bank; gaps in the numbering are items that were left out (see `PROVENANCE.md`).
+180 single-choice items and 1 multiple-response item. The exam itself uses multiple choice only since CCAR-F guide 1.2; the remaining multiple-response item and one single-choice item cover prompt caching details, which the guide lists as out of scope, and are tagged accordingly. They stay available in practice mode but never appear in a mock exam. Ids come from the author's source bank; gaps in the numbering are items that were left out or replaced, and a few items keep their id after moving to another domain (see `PROVENANCE.md`).
 
 ## JSON format
 

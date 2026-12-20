@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "generated": "2026-09-14",
+  "version": "1.1.0",
+  "generated": "2026-12-20",
   "certification": "CCAR-F",
   "disclaimer": "Practice questions written by Florian Steiner for learning. Not affiliated with, endorsed by, or derived from the Anthropic certification exam.",
   "license_note": "Shared for session participants. Ask the author before republishing.",
@@ -1282,46 +1282,45 @@
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d1-mr-001",
+      "id": "d1-mc-038",
       "domain": "Agentic Architecture & Orchestration",
       "scenario": "An agent's response contains three parallel tool_use blocks. The team is implementing the handler that executes the tools and continues the conversation.",
-      "question": "Which TWO practices are correct when handling parallel tool calls? (Select 2)",
+      "question": "How should the handler run the tools and return their results?",
       "options": [
         {
           "key": "A",
-          "text": "Execute the independent tool calls concurrently instead of one after another."
+          "text": "Execute the independent calls concurrently and return all tool_result blocks together in a single user message."
         },
         {
           "key": "B",
-          "text": "Return all tool_result blocks together in a single user message."
-        },
-        {
-          "key": "C",
           "text": "Send each tool_result in its own separate user message so the model processes them in order."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Silently drop any tool call that failed so the model only sees successes."
+        },
+        {
+          "key": "D",
+          "text": "Return only the first result and let the model request the other two again."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Independent parallel tool calls should be executed concurrently, and ALL tool_result blocks must go back in ONE user message: splitting them across messages trains the model to stop making parallel calls. Dropping failed calls (D) hides errors; return them with is_error: true instead.",
-      "difficulty": "hard",
+      "explanation": "Independent parallel tool calls should run concurrently, and all tool_result blocks go back in one user message: splitting them across messages trains the model to stop making parallel calls (B). Dropping failed calls (C) hides errors; return them with is_error: true instead. D wastes turns and discards work already done.",
+      "difficulty": "medium",
       "tags": [
         "task 1.1",
         "Agentic Loop Design",
-        "multiple-response"
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d1-mr-002",
+      "id": "d1-mc-039",
       "domain": "Agentic Architecture & Orchestration",
       "scenario": "A team debates whether a new document-processing feature should be a fixed workflow or an autonomous agent.",
-      "question": "Which TWO criteria most strongly justify building an AGENT rather than a predefined workflow? (Select 2)",
+      "question": "Which criterion most strongly justifies building an agent rather than a predefined workflow?",
       "options": [
         {
           "key": "A",
@@ -1329,27 +1328,26 @@
         },
         {
           "key": "B",
-          "text": "Errors are recoverable: outputs can be checked and rolled back before causing harm."
-        },
-        {
-          "key": "C",
           "text": "The task follows the same three fixed steps for every input."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Latency and cost must be as low and predictable as possible."
+        },
+        {
+          "key": "D",
+          "text": "Auditors must be able to replay a run and get exactly the same sequence of steps."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Agents earn their cost when the path cannot be predetermined (complexity) and when errors can be caught and recovered (bounded cost of error). Fixed, repeatable steps (C) and hard latency/cost budgets (D) both argue for a workflow instead.",
-      "difficulty": "hard",
+      "explanation": "Agents earn their cost when the path cannot be predetermined, ideally in settings where errors can be checked and rolled back. Fixed steps (B), hard latency and cost budgets (C) and a requirement for identical, replayable step sequences (D) all argue for a workflow.",
+      "difficulty": "medium",
       "tags": [
-        "task 1.4",
-        "Enforcement & Handoffs",
-        "multiple-response"
+        "task 1.6",
+        "Task Decomposition",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
@@ -2428,74 +2426,72 @@
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d2-mr-001",
+      "id": "d2-mc-035",
       "domain": "Tool Design & MCP Integration",
       "scenario": "A junior engineer is mapping the MCP architecture and mixes up which side exposes which primitive.",
-      "question": "Which TWO primitives does an MCP SERVER expose to clients? (Select 2)",
+      "question": "Which primitive does an MCP server expose to clients?",
       "options": [
         {
           "key": "A",
-          "text": "Resources: data the client can read at connection time without a tool call."
+          "text": "Resources: data the client can read without a tool call."
         },
         {
           "key": "B",
-          "text": "Prompts: reusable prompt templates the user can invoke."
+          "text": "Sampling: requesting a completion from the counterpart's model."
         },
         {
           "key": "C",
-          "text": "Sampling: requesting a completion from the counterpart's LLM."
+          "text": "Roots: declaring which filesystem locations the counterpart should operate in."
         },
         {
           "key": "D",
-          "text": "Roots: declaring which filesystem locations the counterpart should operate in."
+          "text": "The list of models that the client application is allowed to call."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Servers expose tools, resources, and prompts. Sampling and roots flow the other way: sampling is a server→client request answered by the CLIENT's model, and roots are declared BY the client to scope the server. (Note: the 2026-07-28 spec RC deprecates roots/sampling; the exam is based on the earlier revision.)",
-      "difficulty": "hard",
+      "explanation": "Servers expose tools, resources and prompts. Sampling and roots flow the other way: sampling is a request from the server answered by the client's model, and roots are declared by the client to scope the server. D is not an MCP primitive. (Note: the MCP specification released on 2026-07-28 deprecates roots and sampling; they keep working for at least twelve months.)",
+      "difficulty": "medium",
       "tags": [
         "task 2.4",
         "MCP Server Integration",
-        "multiple-response"
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d2-mr-002",
+      "id": "d2-mc-036",
       "domain": "Tool Design & MCP Integration",
-      "scenario": "Claude keeps picking the wrong tool from a set of twelve, and sometimes passes malformed parameters.",
-      "question": "Which TWO changes most directly improve tool selection and parameter accuracy? (Select 2)",
+      "scenario": "Claude picks the right tool from a set of twelve but often passes invalid values for its region parameter, which accepts only five values.",
+      "question": "What is the most direct way to improve parameter accuracy?",
       "options": [
         {
           "key": "A",
-          "text": "Rewrite tool descriptions to state precisely WHEN to use each tool, not just what it does."
+          "text": "Constrain region with an enum in the input schema and add a property description that explains each value."
         },
         {
           "key": "B",
-          "text": "Use enum constraints and per-property descriptions in the input schema for fixed value sets."
+          "text": "Add a separate classifier model that pre-selects the value before Claude sees the request."
         },
         {
           "key": "C",
-          "text": "Add a separate classifier model that pre-selects the tool before Claude sees the request."
+          "text": "Split the tool into five tools, one per region."
         },
         {
           "key": "D",
-          "text": "Increase the number of tools so each one covers a narrower case."
+          "text": "Retry failed calls with the same request until a valid value comes back."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Tool descriptions are the primary steering mechanism: fix them first; schema enums and property descriptions prevent malformed parameters. A classifier (C) is a downstream workaround for bad descriptions, and more tools (D) increases confusion rather than reducing it.",
-      "difficulty": "hard",
+      "explanation": "An enum and per-property descriptions in the schema tell Claude exactly which values are valid, which fixes the problem at the source; to guarantee valid inputs, add strict tool use (strict: true) or validate in the application. A classifier (B) is a workaround, five near-identical tools (C) make selection harder, and blind retries (D) repeat the same mistake without new information.",
+      "difficulty": "medium",
       "tags": [
         "task 2.1",
         "Tool Interface Design",
-        "multiple-response"
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
@@ -2529,7 +2525,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -2564,7 +2560,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: User Config for Team Standards",
         "single-choice"
       ],
@@ -2600,7 +2596,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: Monolithic CLAUDE.md",
         "single-choice"
       ],
@@ -2743,8 +2739,8 @@
       "explanation": "Plan Mode is meant for complex, multi-step, ambiguous work where aligning on an approach before execution reduces risk, while simple, well-understood changes are best handled by direct execution. A one-line rename is trivial and needs no planning ceremony, whereas a 30-file auth migration is exactly the kind of high-blast-radius change where a reviewed plan pays off. Option D inverts the correct judgment.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -2778,8 +2774,8 @@
       "explanation": "Plan Mode is the built-in permission mode designed for exactly this: Claude can research and produce a plan while file edits are withheld until a human approves. Relying on a CLAUDE.md prose instruction to prevent edits is the system-prompt-as-security anti-pattern, since prose is not an enforcement mechanism. Auto-accept ignores the requirement, and a custom edit-blocking hook over-engineers a control that Plan Mode already provides.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -2814,8 +2810,8 @@
       "explanation": "Mode selection is a judgment call based on complexity and ambiguity, not a blanket rule. Direct execution fits simple, well-understood tasks like a compiler-guided enum update, while Plan Mode earns its overhead on complex, multi-step, or ambiguous work. Both the always and never blanket positions ignore that tradeoff, and compile status is not a meaningful trigger for choosing a mode.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -2849,8 +2845,8 @@
       "explanation": "Hooks are event-driven and are the right tool for automated operations that must fire on a specific event such as a file edit, independent of what any prompt says. A CLAUDE.md instruction is prose that Claude may or may not follow and is not a guarantee, which is the system-prompt-as-enforcement anti-pattern. A Skill loads on demand at Claude's discretion, and a manual command still relies on humans remembering.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -2885,8 +2881,8 @@
       "explanation": "A critical rule that must never be violated needs programmatic enforcement via a hook that deterministically scans and blocks, not a prose instruction. Relying on CLAUDE.md prose, however emphasized or widely duplicated, is the system-prompt-as-security anti-pattern and already failed once. Formatting tweaks, extra user-scoped copies, and an advisory Skill all remain non-enforcing suggestions.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -2921,15 +2917,15 @@
       "explanation": "Hooks are event-driven, so each behavior should be bound to the event that actually represents it: session start for the once-per-session reminder and a file-save event for running tests. Firing on every LLM request misunderstands hooks as request-driven, and running tests from a SessionStart hook binds them to the wrong event. Asking in the prompt each time defeats the point of automation.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-013",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Tool Design & MCP Integration",
       "scenario": "An architect configures a subagent whose only job is to read files and run a single read-only test-coverage command, then summarize the results. By default the subagent would inherit broad tool access, including file writes and unrestricted shell execution.",
       "question": "What is the most appropriate way to configure this subagent's tool access?",
       "options": [
@@ -2956,8 +2952,8 @@
       "explanation": "Subagents should be scoped to the least tool access required for their job, so a read-and-summarize agent gets read plus the one command it needs and nothing more. Granting full access over-privileges an agent that never writes, while a CLAUDE.md note asking it not to write is prose rather than a real access boundary, the system-prompt-as-security anti-pattern. Disabling all tools would stop it from doing its actual work.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 2.3",
+        "Tool Distribution & tool_choice",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -2992,15 +2988,15 @@
       "explanation": "Permission mode should match the context and its existing safety gates. The CI job runs unattended and already has a human PR review as the downstream gate, so auto-accept is appropriate, while the sensitive interactive infra work warrants default per-action approval so the human confirms each change. Per-action approval in CI would hang waiting for input, and Plan Mode would stop the CI job from making the edits it exists to make.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 3.6",
+        "CI/CD Integration",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-015",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Context Management & Reliability",
       "scenario": "A large task starts by searching a 2,000-file codebase for every call site of a deprecated API, which would flood the main conversation with irrelevant file contents, and then makes a focused change based on the results. The change itself depends on context the main agent is holding.",
       "question": "What is the best use of subagent configuration for this task?",
       "options": [
@@ -3027,8 +3023,8 @@
       "explanation": "Delegating the broad, noisy search to a subagent that returns only the distilled result protects the main agent's context window while keeping the focused change where its context already lives. Searching in the main agent floods it with irrelevant file dumps, and pushing the change into the subagent misplaces the work away from the context needed to do it. Subagents add real value for exactly this kind of context isolation.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 5.4",
+        "Large Codebase Context",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3062,15 +3058,15 @@
       "explanation": "Headless mode (-p) with --output-format json and a --json-schema constraint produces machine-readable, schema-conforming output at the source. Prompted format consistency (B) and keyword grepping (D) are probabilistic text-parsing on prose; a second conversion call (C) adds cost and another failure point to compensate for an avoidable problem: fix it at the root.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 3.6",
+        "CI/CD Integration",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-018",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Agentic Architecture & Orchestration",
       "scenario": "After a long session in which Claude Code built a thorough analysis of a legacy module, an engineer wants to evaluate two mutually exclusive refactoring strategies in depth (tradeoffs, migration plans, risk assessment) before committing to one.",
       "question": "What is the most efficient way to explore both strategies?",
       "options": [
@@ -3097,8 +3093,8 @@
       "explanation": "fork_session forks the CONVERSATION history: both forks inherit the full analysis without re-doing it, and neither's reasoning contaminates the other. 'Forgetting' in one session (B) is unreliable: earlier context still influences the model. Fresh sessions with pasted summaries (C) lose analysis detail; sequential evaluation after /compact (D) lets strategy 1's conclusions bleed into strategy 2. Note: forks share the working directory; if both strategies were to be IMPLEMENTED on disk in parallel, you would additionally need separate git worktrees for filesystem isolation.",
       "difficulty": "medium",
       "tags": [
-        "task 3.1",
-        "CLAUDE.md Configuration",
+        "task 1.7",
+        "Session Management",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3132,15 +3128,15 @@
       "explanation": "Per-user, cross-project preferences belong in the user-level CLAUDE.md (~/.claude/CLAUDE.md): loaded automatically for this user only, in every project. The project CLAUDE.md (B) would impose personal preferences on the whole team. Sessions are context-isolated, so nothing persists automatically (D), and manual pasting (C) is exactly the toil the user-level file removes.",
       "difficulty": "medium",
       "tags": [
-        "task 3.2",
-        "Custom Slash Commands & Skills",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-020",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Context Management & Reliability",
       "scenario": "Mid-way through implementing a feature, Claude Code needs to find out how an unfamiliar subsystem works. A broad investigation would read dozens of files, and the session's context is already half full of implementation state you must keep.",
       "question": "What is the best way to run the investigation?",
       "options": [
@@ -3167,8 +3163,8 @@
       "explanation": "An Explore subagent searches in its own isolated context and returns only the conclusion, preserving the main session's implementation state. Reading everything in the main session (B) evicts state you need, and /compact afterwards is lossy repair of avoidable damage. Restarting (C) throws away valid work; guessing (D) trades correctness for convenience.",
       "difficulty": "medium",
       "tags": [
-        "task 3.1",
-        "CLAUDE.md Configuration",
+        "task 5.4",
+        "Large Codebase Context",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3203,7 +3199,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3238,7 +3234,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3273,7 +3269,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.1",
-        "CLAUDE.md Configuration",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3413,8 +3409,8 @@
       "explanation": "Plan Mode earns its keep when work is ambiguous or complex, not only when it is large; here the request is underspecified and could mean several different things. Planning first surfaces the interpretation and approach for alignment before any code is touched, avoiding wasted edits based on a wrong guess. Ambiguity, not eventual file count, is the trigger.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3448,8 +3444,8 @@
       "explanation": "The choice between Plan Mode and direct execution turns on complexity, ambiguity, and risk, not on a file-count threshold. A compiler-verified, well-tested mechanical rename is low-ambiguity even across 40 files, so direct execution is reasonable. Treating 'more than a handful of files' as an automatic Plan Mode rule misidentifies what actually makes a task risky.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3483,8 +3479,8 @@
       "explanation": "Mode selection is a judgment that can and should be revisited as understanding changes; a task that turns out to be complex and high-risk mid-flight is a reason to move into Plan Mode. Planning the newly-revealed secret rotation, IAM, and rollout steps before executing keeps a now-dangerous change under review. The initial mode choice being wrong in hindsight does not require abandoning the tool.",
       "difficulty": "medium",
       "tags": [
-        "task 3.3",
-        "Plan Mode & Workflows",
+        "task 3.4",
+        "Plan Mode vs Direct Execution",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3518,8 +3514,8 @@
       "explanation": "Hooks are event-driven and fire deterministically on the event they are bound to, which is exactly what a guaranteed audit-logging side effect requires. Binding a post-tool-use hook to the shell-execution event records every command independently of what any prompt says. Prose instructions, on-demand Skills, and manual commands all depend on discretion or memory and cannot guarantee complete coverage.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -3554,8 +3550,8 @@
       "explanation": "A hard, must-never-happen constraint needs programmatic enforcement, and a pre-tool-use hook can inspect the target path before a write executes and deny it when the path falls inside the protected directory. Prose in CLAUDE.md, however emphasized, is the system-prompt-as-security anti-pattern and cannot guarantee the boundary. Plan Mode would block all edits everywhere, which is far broader than the requirement.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -3590,15 +3586,15 @@
       "explanation": "Hooks are deterministic, event-driven handlers and are the wrong tool for guidance that depends on judgment and taste, which no regex can reliably encode. Stylistic direction like descriptive test naming belongs in CLAUDE.md, where it shapes how the model writes. Trying to force a subjective standard into a hook misapplies a mechanism meant for objective, programmatic checks.",
       "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-033",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Tool Design & MCP Integration",
       "scenario": "An architect configures a subagent whose job is to regenerate API reference pages and write them into the ./docs/ directory of a fintech repo. It must create and update Markdown files there, but it should never touch application source under ./src/ or run arbitrary shell commands. By default it would inherit broad write and shell access.",
       "question": "How should the subagent's tool access be configured?",
       "options": [
@@ -3625,8 +3621,8 @@
       "explanation": "Least privilege means granting a subagent exactly the access its job needs and no more, so a docs generator gets scoped write to ./docs/ and nothing else. Full access over-privileges an agent that should never touch source or run shell commands, and a CLAUDE.md note asking it to stay in ./docs/ is prose rather than an enforced boundary. Disabling writes entirely would stop it from doing the very work it exists for.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 2.3",
+        "Tool Distribution & tool_choice",
         "anti-pattern: System Prompt as Security",
         "single-choice"
       ],
@@ -3634,7 +3630,7 @@
     },
     {
       "id": "d3-mc-034",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Agentic Architecture & Orchestration",
       "scenario": "An architect has two jobs. First, gather background on a topic from eight independent public sources that are unrelated to one another. Second, carry out a single coherent refactor whose every step depends on decisions made in the previous step and on a shared, evolving understanding of the code.",
       "question": "How should subagents be used across the two jobs?",
       "options": [
@@ -3661,15 +3657,15 @@
       "explanation": "Parallel subagents shine on independent, fan-out work like gathering from unrelated sources, where each unit needs no shared state. A tightly-coupled refactor whose steps depend on an evolving shared understanding is poorly served by parallelism, which would fragment that context across agents. Matching the execution shape to whether the work is independent or coupled is the key judgment.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 1.3",
+        "Subagent Invocation & Context",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
       "id": "d3-mc-035",
-      "domain": "Claude Code Configuration & Workflows",
+      "domain": "Agentic Architecture & Orchestration",
       "scenario": "While extracting fields from a batch of invoices, an architect spawns a subagent to parse one tricky vendor's format. The subagent's prompt says only 'parse it the same way we discussed,' and the subagent produces wrong output because it never saw the earlier conversation where the format was defined.",
       "question": "What is the correct fix?",
       "options": [
@@ -3696,8 +3692,8 @@
       "explanation": "A spawned subagent starts from a fresh context and does not inherit the parent's conversation, so any task it is given must be fully specified in its own prompt. Providing the vendor format and the exact output schema directly to the subagent is what lets it succeed independently. Assuming it can see 'what we discussed' misunderstands how subagent context isolation works.",
       "difficulty": "medium",
       "tags": [
-        "task 3.5",
-        "Agent Configuration",
+        "task 1.3",
+        "Subagent Invocation & Context",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3732,6 +3728,7 @@
       "difficulty": "medium",
       "tags": [
         "task 3.6",
+        "CI/CD Integration",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3766,15 +3763,16 @@
       "difficulty": "medium",
       "tags": [
         "task 3.6",
+        "CI/CD Integration",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d3-mr-001",
+      "id": "d3-mc-051",
       "domain": "Claude Code Configuration & Workflows",
       "scenario": "A team wants consistent Claude Code behavior for everyone who clones the repo, while keeping personal preferences out of version control.",
-      "question": "Which TWO belong in the project's checked-in .claude/settings.json rather than settings.local.json? (Select 2)",
+      "question": "Which item belongs in the project's checked-in .claude/settings.json rather than settings.local.json?",
       "options": [
         {
           "key": "A",
@@ -3782,35 +3780,35 @@
         },
         {
           "key": "B",
-          "text": "A PostToolUse hook that runs the project's linter after every edit."
-        },
-        {
-          "key": "C",
           "text": "One developer's personal preference for verbose output."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "A developer's machine-specific environment variable pointing at their local database."
+        },
+        {
+          "key": "D",
+          "text": "A developer's personal token for a staging service."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Team standards (shared permissions and project hooks) belong in the checked-in .claude/settings.json so every clone behaves identically. Personal preferences and machine-specific values (C, D) go in settings.local.json, which is gitignored. Putting team standards in user-level config is the classic anti-pattern.",
-      "difficulty": "hard",
+      "explanation": "Team standards such as shared permissions (and project hooks) belong in the checked-in .claude/settings.json so every clone behaves identically. Personal preferences, machine-specific values and personal credentials (B, C, D) go in settings.local.json, which is gitignored.",
+      "difficulty": "medium",
       "tags": [
-        "task 3.2",
-        "Custom Slash Commands & Skills",
-        "multiple-response"
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
+        "anti-pattern: User Config for Team Standards",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d3-mr-002",
+      "id": "d3-mc-052",
       "domain": "Claude Code Configuration & Workflows",
       "scenario": "A developer is designing hooks for a Claude Code workflow and wants to know what hooks can actually do.",
-      "question": "Which TWO statements about Claude Code hooks are correct? (Select 2)",
+      "question": "Which statement about Claude Code hooks is correct?",
       "options": [
         {
           "key": "A",
@@ -3818,63 +3816,377 @@
         },
         {
           "key": "B",
-          "text": "PreCompact fires before Claude Code compacts the context window: useful for saving session state first."
-        },
-        {
-          "key": "C",
           "text": "A PostToolUse hook can prevent the tool call it observes from executing."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Hooks run inside Claude's context window and consume tokens on every trigger."
+        },
+        {
+          "key": "D",
+          "text": "Hooks run only when Claude explicitly asks for them in its response."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "PreToolUse with exit code 2 is the blocking mechanism, and PreCompact is the pre-compaction lifecycle event. PostToolUse (C) fires AFTER execution: it can give feedback but cannot prevent what already ran. Hooks are shell commands outside the model's context (D): they don't consume tokens.",
-      "difficulty": "hard",
+      "explanation": "PreToolUse with exit code 2 is the blocking mechanism. PostToolUse (B) fires after execution: it can give feedback but cannot undo what already ran. Command hooks are shell commands that run outside the model's context (C); prompt and agent hooks do call a model, but as a separate evaluation, not inside Claude's conversation. All hook types fire on lifecycle events, not on request from the model (D).",
+      "difficulty": "medium",
       "tags": [
-        "task 3.4",
-        "Hooks Configuration",
-        "multiple-response"
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d3-mr-003",
+      "id": "d3-mc-053",
       "domain": "Claude Code Configuration & Workflows",
       "scenario": "You are authoring a code-review skill for the team. It reads many files while working (which would flood the invoking conversation), and it must never modify anything.",
-      "question": "Which TWO SKILL.md frontmatter fields directly implement these requirements? (Select 2)",
+      "question": "Which SKILL.md frontmatter implements both requirements?",
       "options": [
         {
           "key": "A",
-          "text": "context: fork (run the skill in an isolated context so its exploration doesn't pollute the main conversation)."
+          "text": "context: fork together with disallowed-tools listing every available tool that can change files (for example Edit, Write, NotebookEdit, Bash and any write-capable MCP tools)."
         },
         {
           "key": "B",
-          "text": "allowed-tools restricted to read-only tools (Read, Grep, Glob): least privilege, no writes possible."
+          "text": "argument-hint together with a paths glob for the files to review."
         },
         {
           "key": "C",
-          "text": "argument-hint: describe the expected argument when the skill is invoked."
+          "text": "context: fork alone, since an isolated context cannot write files."
         },
         {
           "key": "D",
-          "text": "paths: a glob pattern so the skill loads automatically for matching files."
+          "text": "allowed-tools including Edit, plus an instruction in the skill body not to edit anything."
         }
       ],
       "answer": [
-        "A",
+        "A"
+      ],
+      "explanation": "context: fork keeps the heavy reading out of the main conversation, and disallowed-tools makes Claude Code deny calls to the listed tools while the skill runs; the list must name every tool that can change files. allowed-tools only pre-approves tools; it does not block tools the user's permissions already allow. argument-hint and paths (B) are not isolation or permission mechanisms. C isolates context but does not restrict tools. D pre-approves the write tool and relies on an instruction.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.2",
+        "Custom Slash Commands & Skills",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-042",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "A team writes three requirements for Claude Code in a Go service: (1) prefer early returns over nested conditionals, (2) Claude must never read anything under ./secrets/, (3) gofmt must run after every file Claude edits.",
+      "question": "Which mapping of requirement to mechanism is most appropriate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All three in the project CLAUDE.md, since it loads in every session."
+        },
+        {
+          "key": "B",
+          "text": "(1) CLAUDE.md, (2) a deny permission rule in the committed project settings, (3) a PostToolUse hook on edit events."
+        },
+        {
+          "key": "C",
+          "text": "(1) a PostToolUse hook, (2) CLAUDE.md, (3) a deny permission rule."
+        },
+        {
+          "key": "D",
+          "text": "All three as hooks, because hooks are the only enforced configuration."
+        }
+      ],
+      "answer": [
         "B"
       ],
-      "explanation": "context: fork gives the skill its own context (heavy reading stays out of the main conversation), and a read-only allowed-tools list enforces that it cannot modify files. argument-hint (C) is a UX affordance, not an isolation or permission mechanism. paths glob frontmatter (D) belongs to .claude/rules/ files, not SKILL.md.",
-      "difficulty": "hard",
+      "explanation": "A preference is guidance for the model, so it belongs in CLAUDE.md. A prohibition is enforced by a permission rule, which blocks the action whatever the model decides. An action that must run every time belongs in a hook. Option A leaves (2) and (3) to model compliance, C swaps the mechanisms, and D turns a style preference into brittle code.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-043",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "A platform team's CLAUDE.md says 'Never run terraform apply.' During a long session Claude Code ran it anyway against a staging workspace.",
+      "question": "What is the most effective change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the rule in capital letters at the top and bottom of CLAUDE.md."
+        },
+        {
+          "key": "B",
+          "text": "Move the rule to each engineer's ~/.claude/CLAUDE.md so it loads with higher priority."
+        },
+        {
+          "key": "C",
+          "text": "Add a deny permission rule for that command to the committed project settings, so the call is blocked regardless of what the model decides."
+        },
+        {
+          "key": "D",
+          "text": "Add the rule to REVIEW.md so automated code review catches it."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "CLAUDE.md is guidance and can be outweighed in a long context; a prohibition needs enforcement, which a deny permission rule provides. Option A repeats the same guidance, B moves it to a less shared place, and D acts only after the fact and only during code review.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
+        "anti-pattern: System Prompt as Security",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-044",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "Whenever Claude edits a file under db/migrations/, the schema snapshot in db/schema.sql must be regenerated. A teammate proposes an allow permission rule for the snapshot script.",
+      "question": "Why is a hook the better fit than a permission rule here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Permission rules only apply in user-level settings, not in project settings."
+        },
+        {
+          "key": "B",
+          "text": "A permission rule decides whether an action may run but never runs anything; a hook on edit events runs the script every time."
+        },
+        {
+          "key": "C",
+          "text": "Hooks load only in plan mode, so they cannot interfere with edits."
+        },
+        {
+          "key": "D",
+          "text": "Permission rules cannot refer to file paths."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "Allow and deny rules gate tool calls; they do not trigger actions. An action that must happen after every matching edit is what hooks are for. Options A, C and D are false statements about where permission rules apply and how hooks behave.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.1",
+        "CLAUDE.md, Permissions & Hooks",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-045",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "A nightly job runs `claude -p` to fix flaky tests. On some nights it iterates for hours and API spend spikes; the CI job eventually times out and no summary is produced.",
+      "question": "What is the most appropriate change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add 'stop after ten steps' to the prompt."
+        },
+        {
+          "key": "B",
+          "text": "Pass --max-turns and --max-budget-usd so Claude Code itself stops the run at a turn limit and a spend limit."
+        },
+        {
+          "key": "C",
+          "text": "Lower the CI job timeout so the runner kills the process sooner."
+        },
+        {
+          "key": "D",
+          "text": "Run the job in plan mode so that no edits are made."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "Turn and budget flags let Claude Code end a non-interactive run on its own terms. Option A relies on the model following an instruction. C still kills the process from outside, so spend is not bounded per run and nothing is reported. D stops the job from doing its work.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.6",
+        "CI/CD Integration",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-046",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "A CI review job should keep Claude Code's default behavior and built-in tool guidance, and add a single instruction: report security findings only.",
+      "question": "Which flag fits this requirement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "--system-prompt with the instruction."
+        },
+        {
+          "key": "B",
+          "text": "--append-system-prompt with the instruction."
+        },
+        {
+          "key": "C",
+          "text": "--output-format json, with the instruction placed in the schema description."
+        },
+        {
+          "key": "D",
+          "text": "--max-turns 1, so the model has no room to drift."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "--append-system-prompt extends the default system prompt, while --system-prompt replaces all of it and drops the built-in guidance. Options C and D control output shape and run length, not instructions.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.6",
+        "CI/CD Integration",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-047",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "Automated code review on pull requests keeps flagging formatting issues that CI already enforces and comments on generated files under src/gen/. The team's general conventions in CLAUDE.md must keep applying to every task.",
+      "question": "Where should the instructions about what review should skip go?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Into the root CLAUDE.md, below the conventions."
+        },
+        {
+          "key": "B",
+          "text": "Into a REVIEW.md at the repository root, which applies to reviews only."
+        },
+        {
+          "key": "C",
+          "text": "Into a path-scoped rule for src/gen/ that tells Claude to ignore those files."
+        },
+        {
+          "key": "D",
+          "text": "Into the review job's --system-prompt, replacing the default prompt."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "REVIEW.md holds review-only instructions such as what to flag and what to skip. Option A would change behavior for every task, C affects all work on those files rather than review alone, and D replaces the default prompt and its guidance.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.6",
+        "CI/CD Integration",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-048",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "A team added .claude/rules/testing.md with the frontmatter paths: [\"tests/*.ts\"]. The rule loads when Claude edits tests/cart.ts but not when it edits tests/api/orders.test.ts or src/cart/cart.test.ts.",
+      "question": "What is the most likely fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move the rule into the root CLAUDE.md so it loads everywhere."
+        },
+        {
+          "key": "B",
+          "text": "Extend the paths list so it covers test files at any depth, for example \"tests/**/*.ts\" and \"**/*.test.ts\"."
+        },
+        {
+          "key": "C",
+          "text": "Rename the file to tests.md so its name matches the folder."
+        },
+        {
+          "key": "D",
+          "text": "Add a CLAUDE.md to each test folder that imports testing.md."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "The pattern only matches files directly inside tests/. Recursive globs for the tests folder and for colocated *.test.ts files keep tests/cart.ts covered and add the nested and colocated files. Option A loads test rules for every task, C has no effect on matching, and D duplicates configuration across folders.",
+      "difficulty": "medium",
       "tags": [
         "task 3.3",
-        "Plan Mode & Workflows",
-        "multiple-response"
+        "Path-Specific Rules",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-049",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "An engineer asks Claude Code to add a caching layer to a pricing service they barely know. Invalidation rules, tenant isolation and how stale a price may be are all unclear.",
+      "question": "What is the most effective first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask for the full implementation and fix problems during review."
+        },
+        {
+          "key": "B",
+          "text": "Ask Claude to interview them first and list the questions that must be answered (invalidation, isolation, staleness) before any code is written."
+        },
+        {
+          "key": "C",
+          "text": "Switch to a larger model so it can infer the missing requirements."
+        },
+        {
+          "key": "D",
+          "text": "Paste the whole service into the prompt and ask for the best possible cache."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "The interview pattern surfaces considerations the developer has not anticipated before code exists. Option A pushes design decisions into rework, and C and D do not supply the requirements that are missing.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.5",
+        "Iterative Refinement",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d3-mc-050",
+      "domain": "Claude Code Configuration & Workflows",
+      "scenario": "Claude keeps converting legacy date strings into the wrong format. The prose instruction 'normalize all dates to ISO' has been reworded three times without improvement.",
+      "question": "What is the most effective next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add 'be precise' and 'double-check your work' to the instruction."
+        },
+        {
+          "key": "B",
+          "text": "Give three concrete pairs of input and expected output, including the ambiguous cases."
+        },
+        {
+          "key": "C",
+          "text": "Ask Claude to rate its confidence for each conversion."
+        },
+        {
+          "key": "D",
+          "text": "Split the task into one prompt per date format."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "When prose is interpreted inconsistently, concrete input and output examples communicate the transformation best. Option A adds no information, C measures the problem without fixing it, and D multiplies prompts without clarifying the ambiguous cases.",
+      "difficulty": "medium",
+      "tags": [
+        "task 3.5",
+        "Iterative Refinement",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
@@ -3908,7 +4220,7 @@
       "difficulty": "medium",
       "tags": [
         "task 4.1",
-        "System Prompt Design",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -3942,8 +4254,8 @@
       "explanation": "For a complex pattern the model cannot reliably infer from instructions alone, few-shot examples show the target rather than merely describing it. Demonstrating the exact input-to-output mapping is more effective than piling on more prose rules.",
       "difficulty": "medium",
       "tags": [
-        "task 4.1",
-        "System Prompt Design",
+        "task 4.2",
+        "Few-Shot Prompting",
         "anti-pattern: Verbose Prompts Without Schema",
         "single-choice"
       ],
@@ -3978,8 +4290,8 @@
       "explanation": "Few-shot examples earn their token cost when the model cannot infer the pattern from instructions alone. Here a simple instruction already performs well, so adding examples adds cost and latency for no measured gain. This is a judgment call about when demonstration is warranted.",
       "difficulty": "medium",
       "tags": [
-        "task 4.1",
-        "System Prompt Design",
+        "task 4.2",
+        "Few-Shot Prompting",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4013,7 +4325,7 @@
       "explanation": "Forcing a specific tool via tool_choice makes the model return arguments that conform to the tool's JSON Schema, giving guaranteed structure instead of asking nicely in prose. Prose pleas, regex cleanup, and temperature 0 all still allow the model to emit non-conforming text.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "anti-pattern: Verbose Prompts Without Schema",
         "single-choice"
@@ -4049,7 +4361,7 @@
       "explanation": "Let the schema do the work: a JSON Schema with typed fields, a required list, and enum constraints declaratively enforces the shape, and forcing the tool makes the model conform to it. Describing the same constraints in ever-longer prose is the verbose-prompt anti-pattern and does not guarantee validity.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "anti-pattern: Verbose Prompts Without Schema",
         "single-choice"
@@ -4085,7 +4397,7 @@
       "explanation": "A schema constrains structure and types, not meaning: a number can satisfy the schema and still be the wrong number. Structured output should never be trusted blindly, so semantic and business validation must remain even when the shape is guaranteed.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4121,7 +4433,7 @@
       "explanation": "A validation-retry loop validates the output, and on failure feeds back a specific error describing exactly what was wrong so the model can correct it, within a bounded retry count. Retrying blindly without guidance or removing validation altogether both fail to reliably recover the item.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4157,7 +4469,7 @@
       "explanation": "Validation-retry loops must be bounded: cap attempts and give up gracefully to a review path rather than looping unbounded. Removing the cap risks runaway cost, removing validation reintroduces bad data, and silently dropping the item hides data loss.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4193,7 +4505,7 @@
       "explanation": "The retry only helps if the correction guidance is specific: the model needs to know exactly what failed and what to change. A generic 'try again' gives it nothing to act on, so more retries or re-sending the whole schema without pinpointing the error just burns attempts.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Generic Error Messages",
         "single-choice"
@@ -4229,7 +4541,7 @@
       "explanation": "Batch processing must handle partial failures gracefully: one bad item should not fail or discard the whole batch, and failures must remain visible rather than being silently dropped. Isolating each item, saving successes, and queuing failures for review preserves both progress and observability.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "single-choice"
       ],
@@ -4264,7 +4576,7 @@
       "explanation": "Batch items should be processed consistently and independently; carrying a growing conversation history causes cross-item contamination and unbounded context growth. Independent requests with a shared, cacheable system prompt give each item the same clean context while still capturing the caching savings.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "anti-pattern: Relying on Conversation History",
         "single-choice"
@@ -4300,7 +4612,7 @@
       "explanation": "At scale the requirements compose: forced tool_choice provides structure, per-item validation-retry with specific errors handles bad outputs, and a review queue for exhausted retries prevents silent loss. Skipping validation over-trusts the schema's shape guarantee, and a single mega-prompt destroys failure isolation and consistency.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4336,8 +4648,8 @@
       "explanation": "Token optimization means cutting redundancy, not load-bearing content: prose that merely restates the schema is dead weight and can be removed, and the stable prefix is an ideal candidate for prompt caching. Expanding prose or deleting the role and constraints trades away either efficiency or correctness.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
-        "Prompt Optimization",
+        "task 4.1",
+        "Explicit Criteria",
         "anti-pattern: Verbose Prompts Without Schema",
         "single-choice"
       ],
@@ -4372,8 +4684,8 @@
       "explanation": "Clear, unambiguous instructions reduce output variance; a vague word like 'brief' invites inconsistent behavior. A concrete, measurable constraint on length directly addresses the root cause, whereas more prose, blind truncation, or higher temperature either fail to fix or worsen the inconsistency.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
-        "Prompt Optimization",
+        "task 4.1",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4407,8 +4719,8 @@
       "explanation": "Optimization should not sacrifice measured accuracy for tokens: examples that the eval proves are load-bearing must stay. The right cost lever is to trim genuine redundancy and cache the stable example prefix, capturing most of the savings without the accuracy loss that deleting them or replacing them with prose would cause.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
-        "Prompt Optimization",
+        "task 4.2",
+        "Few-Shot Prompting",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4442,7 +4754,7 @@
       "explanation": "Batches process independent single requests: a tool-use response cannot be answered within the same batch, so multi-turn tool loops don't fit; that workload stays real-time. 'Every feature' (B) overstates support. One-batch-per-turn (C) would add up to 24 h latency per tool round-trip. Result ordering (D) is a non-issue: correlate by custom_id.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "single-choice"
       ],
@@ -4478,7 +4790,7 @@
       "difficulty": "medium",
       "tags": [
         "task 4.1",
-        "System Prompt Design",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4512,8 +4824,8 @@
       "explanation": "Few-shot examples are the right tool for an idiosyncratic pattern that prose cannot capture, and because the example block is identical on every call it belongs in the stable system prompt where it forms a cacheable prefix; the per-request specs go in the user message. Keeping examples in the volatile user message prevents cache hits, and reverting to prose reintroduces the original off-brand failure.",
       "difficulty": "medium",
       "tags": [
-        "task 4.1",
-        "System Prompt Design",
+        "task 4.2",
+        "Few-Shot Prompting",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4548,7 +4860,7 @@
       "difficulty": "medium",
       "tags": [
         "task 4.1",
-        "System Prompt Design",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4582,7 +4894,7 @@
       "explanation": "With tool_choice 'auto' the model may still answer in text instead of calling the tool; forcing the specific tool via tool_choice makes the response that tool's arguments, conforming to its schema every time. A prose instruction is only a soft nudge the model can ignore, and regex-parsing free text reintroduces exactly the brittleness the schema was meant to remove.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "single-choice"
       ],
@@ -4617,7 +4929,7 @@
       "explanation": "Nested and repeated data is exactly what JSON Schema expresses declaratively: arrays of typed objects, enum-constrained fields, and a required list, with forced tool_choice making the model conform. Restating the same constraints in longer prose does not guarantee validity, and splitting into per-clause calls or requesting a table trades the structure away.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "anti-pattern: Verbose Prompts Without Schema",
         "single-choice"
@@ -4653,7 +4965,7 @@
       "explanation": "A schema guarantees shape but not that the model understands what each field means; a per-property 'description' is the schema-native place to disambiguate, guiding the model right where it fills in the value. Dropping the schema sacrifices structure, a duplicate extraction does not resolve the underlying ambiguity, and max_tokens is unrelated to field meaning.",
       "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
         "single-choice"
       ],
@@ -4688,7 +5000,7 @@
       "explanation": "A schema constrains type and shape, not meaning: a valid integer can still be an impossible age, and a valid date can still be nonsensical. Structured output must never be trusted blindly, so a semantic validation layer with a specific, bounded retry catches values that are well-typed but wrong before they reach the database.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4724,7 +5036,7 @@
       "explanation": "Some inputs are genuinely unrecoverable, so a retry loop must be bounded and must fail gracefully; escalating to human review keeps the claim visible instead of looping forever or dropping it silently. An uncapped loop wastes cost on inputs that can never converge, and discarding items hides real data loss.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Skipping Validation-Retry",
         "single-choice"
@@ -4760,7 +5072,7 @@
       "explanation": "Effective retry feedback is specific and grounded in what actually happened: showing the model its own rejected output plus the exact error and field lets it locate and correct the mistake, whereas merely re-asserting the rule gives it nothing new to act on. Repeating the rule or raising the cap just burns attempts, and removing validation reintroduces bad data.",
       "difficulty": "medium",
       "tags": [
-        "task 4.3",
+        "task 4.4",
         "Validation-Retry Loops",
         "anti-pattern: Generic Error Messages",
         "single-choice"
@@ -4796,7 +5108,7 @@
       "explanation": "Batch items should be processed as independent requests that share one stable, cacheable system prompt: isolation keeps each classification consistent and uninfluenced by other tickets, while the shared prefix captures the caching savings. A single mega-prompt or a growing conversation sacrifices failure isolation and consistency, and repeating the rules per request throws away the cache.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "anti-pattern: Relying on Conversation History",
         "single-choice"
@@ -4832,7 +5144,7 @@
       "explanation": "Batch processing must isolate per-item failures: one file's timeout should not discard the annotations already produced for every other file. Catching each item independently, surfacing the failures, and retrying transient errors preserves both progress and visibility, whereas aborting, swallowing, or restarting the whole run loses results or hides problems.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "single-choice"
       ],
@@ -4867,7 +5179,7 @@
       "explanation": "Accumulating every transaction in one conversation makes context, and therefore cost, grow without bound and eventually overrun the window; batch items are independent and should be sent as independent requests sharing a cached instruction prefix. Summarizing, enlarging the window, or trimming old turns all keep the flawed stateful design instead of removing it.",
       "difficulty": "medium",
       "tags": [
-        "task 4.4",
+        "task 4.5",
         "Batch Processing",
         "anti-pattern: Relying on Conversation History",
         "single-choice"
@@ -4903,7 +5215,7 @@
       "explanation": "Prompt caching keys on a stable prefix, so any volatile token embedded early invalidates everything after it; moving the per-request values to the end, or into the user message, restores a long, unbroken cacheable prefix. Deleting the role and policy block sacrifices correctness for tokens, and temperature or randomizing placement do nothing for cache hits.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
+        "out of scope: prompt caching details (CCAR-F guide 1.2)",
         "Prompt Optimization",
         "single-choice"
       ],
@@ -4938,8 +5250,8 @@
       "explanation": "Optimization means cutting genuine redundancy, not load-bearing content: the eval shows repeating each rule four times buys no accuracy, so the duplicates are dead weight and each rule can be stated a single time. Deleting the rules outright removes needed guidance, and swapping models dodges the actual redundancy rather than fixing it.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
-        "Prompt Optimization",
+        "task 4.1",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
@@ -4973,45 +5285,44 @@
       "explanation": "You cannot reliably tell redundant prose from load-bearing content by intuition; the eval set is what distinguishes them, so measure the trimmed prompt against the baseline and keep only the cuts that do not cost accuracy. Shipping blind risks silent regressions, compensating with more prose is unmeasured, and refusing to optimize at all forgoes legitimate savings.",
       "difficulty": "medium",
       "tags": [
-        "task 4.5",
-        "Prompt Optimization",
+        "task 4.1",
+        "Explicit Criteria",
         "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d4-mr-001",
+      "id": "d4-mc-036",
       "domain": "Prompt Engineering & Structured Output",
       "scenario": "A pipeline needs machine-parseable JSON from every response. The team lists candidate techniques.",
-      "question": "Which TWO techniques give schema-enforced output rather than merely encouraging it? (Select 2)",
+      "question": "Which technique gives schema-enforced output rather than merely encouraging it?",
       "options": [
         {
           "key": "A",
-          "text": "output_config.format with a JSON schema (structured outputs)."
+          "text": "JSON outputs: send the JSON schema as the response format (output_config.format), so the API constrains the response to the schema."
         },
         {
           "key": "B",
-          "text": "strict: true on the tool definition so tool parameters must validate against the schema."
-        },
-        {
-          "key": "C",
           "text": "Adding 'Always respond with valid JSON' to the system prompt."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Lowering temperature so the model is more deterministic."
+        },
+        {
+          "key": "D",
+          "text": "Adding three few-shot examples of valid JSON responses."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Structured outputs and strict tool use are API-level enforcement: the response/parameters must validate. Prompt instructions (C) and sampling settings (D) only make valid JSON more likely; they are hoping, not enforcing. Remember the residual paths: refusals and max_tokens truncation still need handling.",
-      "difficulty": "hard",
+      "explanation": "JSON outputs are part of structured outputs: the API constrains the response itself to the schema. (The tool-based route, strict: true on a tool, only validates tool inputs, and under the default tool_choice auto Claude may still answer in prose.) Prompt instructions (B), sampling settings (C) and examples (D) only make valid JSON more likely. Refusals and max_tokens truncation still need handling.",
+      "difficulty": "medium",
       "tags": [
-        "task 4.2",
+        "task 4.3",
         "Structured Output with JSON Schema",
-        "multiple-response"
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
@@ -5045,9 +5356,45 @@
       "explanation": "Caching is a prefix match: a per-request timestamp in the system prompt and an unstable tool list (tools render at position 0) both change the prefix bytes and invalidate everything after them. tool_choice (C) does not invalidate the tools+system cache tier, and content AFTER the last breakpoint (D) is expected to vary: that's where volatile content belongs.",
       "difficulty": "hard",
       "tags": [
-        "task 4.5",
+        "out of scope: prompt caching details (CCAR-F guide 1.2)",
         "Prompt Optimization",
         "multiple-response"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d4-mc-035",
+      "domain": "Prompt Engineering & Structured Output",
+      "scenario": "In one Claude session an engineer generated a payment module and then asked the same session to review it. The review found nothing; a colleague later found two boundary bugs.",
+      "question": "What is the most effective change to the review step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask the same session to review more critically."
+        },
+        {
+          "key": "B",
+          "text": "Run the review in a separate instance that sees the code but not the reasoning that produced it."
+        },
+        {
+          "key": "C",
+          "text": "Lower the temperature of the session that generates the code."
+        },
+        {
+          "key": "D",
+          "text": "Ask the generating session for a confidence score per function."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "A session that wrote the code carries its own assumptions into the review. An independent instance without that context catches more. Options A, C and D stay inside the same context or rely on self-assessment.",
+      "difficulty": "medium",
+      "tags": [
+        "task 4.6",
+        "Multi-Pass Review",
+        "anti-pattern: Trusting Uncalibrated Confidence",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
@@ -5986,74 +6333,110 @@
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d5-mr-001",
+      "id": "d5-mc-031",
       "domain": "Context Management & Reliability",
       "scenario": "An agent must remember decisions and intermediate findings across multiple sessions that each start with a fresh context window.",
-      "question": "Which TWO approaches correctly persist state ACROSS sessions? (Select 2)",
+      "question": "Which approach correctly persists state across sessions?",
       "options": [
         {
           "key": "A",
-          "text": "A memory tool backed by a /memories directory the agent reads and writes."
+          "text": "An external scratchpad or memory file that the agent updates as it works and re-reads at the start of each session."
         },
         {
           "key": "B",
-          "text": "An external scratchpad file the agent updates as it works and re-reads at session start."
-        },
-        {
-          "key": "C",
           "text": "Relying on the conversation history, since the API keeps it between sessions."
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Running /compact at the end of each session so the summary carries over automatically."
+        },
+        {
+          "key": "D",
+          "text": "Raising max_tokens so the final answer of each session contains everything."
         }
       ],
       "answer": [
-        "A",
-        "B"
+        "A"
       ],
-      "explanation": "Cross-session persistence needs external storage: the memory tool and scratchpad files both survive a fresh context. The API is stateless (C): history exists only because YOU resend it, and it doesn't cross sessions. Compaction (D) operates within a session's context; its summary doesn't automatically appear in the next session.",
-      "difficulty": "hard",
+      "explanation": "Cross-session persistence needs external storage that survives a fresh context, such as a scratchpad file or a memory directory. The API is stateless (B): history exists only because you resend it. Compaction (C) works within one session's context. A longer answer (D) still ends with the session.",
+      "difficulty": "medium",
       "tags": [
-        "task 5.1",
-        "Conversation Context Preservation",
-        "multiple-response"
+        "task 5.4",
+        "Large Codebase Context",
+        "anti-pattern: Relying on Conversation History",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     },
     {
-      "id": "d5-mr-002",
+      "id": "d5-mc-032",
       "domain": "Context Management & Reliability",
       "scenario": "A legal-research assistant must only make claims it can trace to source documents, and reviewers must be able to verify each claim quickly.",
-      "question": "Which TWO measures address this ARCHITECTURALLY rather than by exhortation? (Select 2)",
+      "question": "Which measure addresses this architecturally rather than by exhortation?",
       "options": [
         {
           "key": "A",
-          "text": "Enable citations on the document blocks so responses carry machine-checkable source spans."
+          "text": "Enable citations on the document blocks and flag any claim in the response that carries no citation."
         },
         {
           "key": "B",
-          "text": "Ground answers via retrieval and carry provenance metadata with every extracted claim."
-        },
-        {
-          "key": "C",
           "text": "Add 'Do not make up facts' to the system prompt."
         },
         {
+          "key": "C",
+          "text": "Ask the model to rate its own confidence from 1 to 10 after each answer."
+        },
+        {
           "key": "D",
-          "text": "Ask the model to rate its own confidence from 1-10 after each answer."
+          "text": "Ask the model to list its sources from memory at the end of each answer."
         }
       ],
       "answer": [
-        "A",
+        "A"
+      ],
+      "explanation": "Citations return machine-checkable source spans, so the claim-to-source mapping becomes a property of the system that can be verified without trusting the model (provenance metadata carried through retrieval does the same). Enabling them does not force every sentence to be cited, so the coverage check is part of the design. Exhortations (B), self-reported confidence (C) and sources recalled after the fact (D) are unenforced and unreliable.",
+      "difficulty": "medium",
+      "tags": [
+        "task 5.6",
+        "Information Provenance",
+        "anti-pattern: Reconstructing Provenance After the Fact",
+        "single-choice"
+      ],
+      "source": "self-written by Florian Steiner"
+    },
+    {
+      "id": "d5-mc-030",
+      "domain": "Context Management & Reliability",
+      "scenario": "A support agent with 40 tool definitions handles long chats. After about 60 turns it loses the order number and refund amount the customer gave early on, and requests close to the context limit start to fail.",
+      "question": "Which change addresses both problems most directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Summarize the whole history into one paragraph every ten turns."
+        },
+        {
+          "key": "B",
+          "text": "Keep a structured case-facts block (order number, amounts, dates) outside the history, apply a sliding window to older turns, and load only the tools the current step needs."
+        },
+        {
+          "key": "C",
+          "text": "Switch to a model with a larger context window and keep everything."
+        },
+        {
+          "key": "D",
+          "text": "Move all tool definitions into the system prompt as plain text."
+        }
+      ],
+      "answer": [
         "B"
       ],
-      "explanation": "Citations and provenance-carrying retrieval make claim-source mapping a structural property of the system: verifiable without trusting the model. Prompt exhortations (C) and self-reported confidence (D) are unenforced and poorly calibrated; they compensate downstream instead of preventing at the root.",
-      "difficulty": "hard",
+      "explanation": "Facts that must survive go into a persistent structured block, the sliding window bounds the growth of the history, and fewer tool definitions free context. Option A loses exact numbers to progressive summarization, C only delays the problem, and D still consumes the same context.",
+      "difficulty": "medium",
       "tags": [
-        "task 5.4",
-        "Large Codebase Context",
-        "multiple-response"
+        "task 5.1",
+        "Conversation Context Preservation",
+        "anti-pattern: Relying on Conversation History",
+        "single-choice"
       ],
       "source": "self-written by Florian Steiner"
     }
