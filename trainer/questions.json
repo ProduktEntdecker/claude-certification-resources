@@ -3847,7 +3847,7 @@
       "options": [
         {
           "key": "A",
-          "text": "context: fork together with disallowed-tools listing the tools that can change files (Edit, Write, Bash)."
+          "text": "context: fork together with disallowed-tools listing every available tool that can change files (for example Edit, Write, Bash and any write-capable MCP tools)."
         },
         {
           "key": "B",
