@@ -22,7 +22,7 @@ Eligibility comes first, because it determines whether the rest of this document
 
 - **If you work at a company that is already a Claude Partner Network member:** sign in to the Anthropic Partner Academy with your company email and register for an exam there. If your email domain is not recognized, contact Anthropic partner support (address in the FAQ); adding a domain takes 7 to 10 days. (Source: FAQ; eligibility page)
 - **If your organization is not yet a CPN member:** it needs to join the Claude Partner Network first (membership is free and open to any organization that brings Claude to market), and you then register with its company email domain. Apply here: **https://claude.com/form/cpn-partner-application**. (Source: https://claude.com/partners, and https://www.anthropic.com/news/claude-partner-network, published 12 March 2026)
-- **If you are not at a partner organization:** the public Claude Academy (https://academy.claude.com/courses) teaches Claude, Claude Code, and the Claude API; its courses end with a quiz and a certificate of completion, which is not a certification. (Source: eligibility page)
+- **If you are not at a partner organization:** the public Claude Academy (https://academy.claude.com/courses) teaches Claude, Claude Code, and the Claude API; many of its courses end with a quiz and a certificate of completion (not every course has one), which is not a certification. (Source: eligibility page)
 - **Solo freelancers:** the official pages describe no separate path for them. If this applies to you, ask via the CPN application form rather than assuming either way.
 
 ---

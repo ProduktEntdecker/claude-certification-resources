@@ -5299,7 +5299,7 @@
       "options": [
         {
           "key": "A",
-          "text": "strict: true on the tool definition, so tool parameters must validate against the schema."
+          "text": "Forcing a tool call with tool_choice and setting strict: true on that tool, so every response is a tool call whose parameters validate against the schema."
         },
         {
           "key": "B",
@@ -5317,7 +5317,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "Strict tool use (like structured outputs with a JSON schema) is API-level enforcement: the parameters must validate. Prompt instructions (B), sampling settings (C) and examples (D) only make valid JSON more likely. Refusals and max_tokens truncation still need handling.",
+      "explanation": "Forced tool_choice guarantees a tool call, and strict tool use guarantees that its parameters validate (structured outputs with a JSON schema is the response-level equivalent). With the default tool_choice auto, Claude may answer in prose instead. Prompt instructions (B), sampling settings (C) and examples (D) only make valid JSON more likely. Refusals and max_tokens truncation still need handling.",
       "difficulty": "medium",
       "tags": [
         "task 4.3",
