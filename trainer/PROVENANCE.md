@@ -168,6 +168,7 @@ d4-mr-002 (silent prompt-cache invalidators) and d4-mc-029 (ordering a prompt fo
 
 - d3-mc-048: option B now proposes "tests/**/*.ts" together with "**/*.test.ts", and the explanation says why. The first draft suggested only "**/*.test.ts", which would have stopped covering tests/cart.ts from the scenario (found in the automated pull request review).
 - Retired ids (the ten multiple-response items above): trainer/index.html now drops retired questions from an unfinished saved mock exam instead of discarding the whole exam, so returning learners can still resume and submit it.
+- Out-of-scope items (d4-mr-002, d4-mc-029): trainer/index.html now leaves items whose tags start with "out of scope" out of mock exam draws, so a mock never contains the multiple-response item or prompt caching details. Both stay available in practice mode.
 
 ### Retagging
 

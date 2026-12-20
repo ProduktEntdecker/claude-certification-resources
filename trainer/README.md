@@ -31,7 +31,7 @@ If `questions.json` cannot be read, the page falls back to the embedded copy. Ed
 ### Modes
 
 - **Practice by domain.** Pick one or more domains, optionally only unanswered questions or those you got wrong last time. After each answer you see whether it was right, the correct answer, and the explanation.
-- **Mock exam.** N random questions (default 60) with a 120-minute timer, no feedback until you submit. By default the draw is balanced by domain share (27, 18, 20, 20, 15 percent). You get a score, a per-domain breakdown, and a review of every wrong or unanswered question, and can practice those again. An unfinished mock exam is saved and can be resumed.
+- **Mock exam.** N random questions (default 60) with a 120-minute timer, no feedback until you submit. By default the draw is balanced by domain share (27, 18, 20, 20, 15 percent). You get a score, a per-domain breakdown, and a review of every wrong or unanswered question, and can practice those again. Items tagged as out of scope are left out of the draw. An unfinished mock exam is saved and can be resumed; questions retired in a newer question file are dropped from it.
 - **Progress.** Answer history and recent mock results are stored in your browser's localStorage only. Nothing leaves your device. Use Reset progress to clear it.
 
 Keyboard: `1` to `4` or `A` to `D` choose an answer, `Enter` checks or moves on, `N` next, `P` previous and `F` flag (mock exam). Options keep their letters when shuffled, so the letters in an explanation always match what you see.
@@ -47,7 +47,7 @@ Keyboard: `1` to `4` or `A` to `D` choose an answer, `Enter` checks or moves on,
 | Context Management & Reliability | 31 |
 | **Total** | **181** |
 
-180 single-choice items and 1 multiple-response item. The exam itself uses multiple choice only since CCAR-F guide 1.2; the remaining multiple-response item and one single-choice item cover prompt caching details, which the guide lists as out of scope, and are tagged accordingly. Ids come from the author's source bank; gaps in the numbering are items that were left out or replaced, and a few items keep their id after moving to another domain (see `PROVENANCE.md`).
+180 single-choice items and 1 multiple-response item. The exam itself uses multiple choice only since CCAR-F guide 1.2; the remaining multiple-response item and one single-choice item cover prompt caching details, which the guide lists as out of scope, and are tagged accordingly. They stay available in practice mode but never appear in a mock exam. Ids come from the author's source bank; gaps in the numbering are items that were left out or replaced, and a few items keep their id after moving to another domain (see `PROVENANCE.md`).
 
 ## JSON format
 

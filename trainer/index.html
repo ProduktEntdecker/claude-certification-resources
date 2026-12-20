@@ -329,7 +329,7 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
     "Context Management & Reliability": 15
   };
 
-  var questions = [], byId = {}, domains = [];
+  var questions = [], mockPool = [], byId = {}, domains = [];
   var session = null, timerId = null, lastFocus = null, modalCancel = null, lastWrongIds = [], bound = false;
 
   function $(id) { return document.getElementById(id); }
@@ -426,6 +426,10 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
 
   function start(d, from) {
     questions = d.questions; byId = {}; domains = [];
+    // Items tagged "out of scope: ..." stay available in practice but are left out of mock exams.
+    mockPool = questions.filter(function (q) {
+      return !(q.tags || []).some(function (t) { return String(t).indexOf("out of scope") === 0; });
+    });
     questions.forEach(function (q) {
       byId[q.id] = q;
       if (domains.indexOf(q.domain) === -1) domains.push(q.domain);
@@ -479,12 +483,12 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
     $("practice-filter").value = ["all", "new", "wrong"].indexOf(st.filter) !== -1 ? st.filter : "all";
     $("shuffle-questions").checked = st.shuffleQuestions !== false;
     $("shuffle-options").checked = st.shuffleOptions !== false;
-    var minN = Math.min(5, questions.length);
+    var minN = Math.min(5, mockPool.length);
     var input = $("mock-n");
     input.min = String(minN);
-    input.max = String(questions.length);
+    input.max = String(mockPool.length);
     var n = parseInt(st.mockN, 10);
-    input.value = String(n >= minN && n <= questions.length ? n : Math.min(DEFAULT_MOCK_N, questions.length));
+    input.value = String(n >= minN && n <= mockPool.length ? n : Math.min(DEFAULT_MOCK_N, mockPool.length));
     $("mock-balance").checked = st.balance !== false;
     $("practice-error").textContent = "";
     $("mock-error").textContent = "";
@@ -645,7 +649,7 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
     var pools = {}, weights = domains.map(function (d) { return DOMAIN_WEIGHTS[d] || 0; });
     var total = weights.reduce(function (a, b) { return a + b; }, 0);
     if (!total) { weights = domains.map(function () { return 1; }); total = domains.length; }
-    domains.forEach(function (d) { pools[d] = shuffle(questions.filter(function (q) { return q.domain === d; })); });
+    domains.forEach(function (d) { pools[d] = shuffle(mockPool.filter(function (q) { return q.domain === d; })); });
     var raw = weights.map(function (w) { return n * w / total; });
     var alloc = raw.map(Math.floor);
     var rest = n - alloc.reduce(function (a, b) { return a + b; }, 0);
@@ -663,11 +667,11 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
     return shuffle(picked);
   }
   function startMock() {
-    var err = $("mock-error"), minN = Math.min(5, questions.length);
+    var err = $("mock-error"), minN = Math.min(5, mockPool.length);
     var n = Number($("mock-n").value);
     err.textContent = "";
-    if (!(Number.isInteger(n) && n >= minN && n <= questions.length)) {
-      err.textContent = "Enter a whole number between " + minN + " and " + questions.length + ".";
+    if (!(Number.isInteger(n) && n >= minN && n <= mockPool.length)) {
+      err.textContent = "Enter a whole number between " + minN + " and " + mockPool.length + ".";
       return;
     }
     var balance = $("mock-balance").checked;
@@ -684,7 +688,7 @@ kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fon
     beginMock(n, balance);
   }
   function beginMock(n, balance) {
-    var picked = balance ? pickBalanced(n) : shuffle(questions).slice(0, n);
+    var picked = balance ? pickBalanced(n) : shuffle(mockPool).slice(0, n);
     session = newSession("mock", picked, true);
     session.endsAt = session.startedAt + MOCK_MINUTES * 60000;
     saveMock();
