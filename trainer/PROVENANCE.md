@@ -2,7 +2,7 @@
 
 How the shared question file was assembled from the author's private practice simulator, which items were left out, and why.
 
-Generated 2026-09-14.
+Generated 2026-09-14. Updated 2026-12-20 for version 1.1.0 of questions.json (see [Changes in version 1.1.0](#changes-in-version-110-2026-12-20)); the sections below up to "Dropped items" describe the original 1.0.0 file with 170 items.
 
 ## Counts
 
@@ -100,3 +100,91 @@ Items reviewed manually and kept (closest official sample, same topic but origin
 | d5-mc-028 | origin not verifiable | Origin could not be traced to the author's own study notes; excluded. |
 | d5-mc-029 | origin not verifiable | Origin could not be traced to the author's own study notes; excluded. |
 | 83 items (p-d1-q01 to p-d7-q04) | third-party | Third-party CCAR-P practice set, not the author's work. |
+
+## Changes in version 1.1.0 (2026-12-20)
+
+Reason: CCAR-F exam guide version 1.2 (effective December 2026, link and retrieval date in [README, section 2](../README.md#2-the-five-certifications)) switches the exam to multiple choice only and adds content to tasks 3.1, 3.6 and 5.1. Tracked in issue #16.
+
+### Counts
+
+| Change | Items |
+|---|---:|
+| Items in version 1.0.0 | 170 |
+| Multiple-response items replaced by single-choice rewrites (one for one) | 10 |
+| New single-choice items | 11 |
+| **Items in version 1.1.0** | **181** |
+
+Check: 170 - 10 + 10 + 11 = 181. Single choice: 180. Multiple response: 1 (d4-mr-002, kept but set aside, see below).
+
+### Authorship
+
+The 11 new items and the 10 rewrites were drafted with an AI coding assistant from the author's proposal list and approved by the author before they were added, the same way as the original items. They are original wording; no text was taken from any exam guide or third-party question set.
+
+### Overlap check for the 21 new and rewritten items
+
+- Compared against all official sample questions in the current guides: CCAR-F 1.2 and 1.0 (12 each), CCAR-P 1.1, CCAO-F 1.1, CCDV-F 1.1 and CCDV-P 1.0 (36 samples in total), same token metrics as in section 2 of the method.
+- Highest token Jaccard of any item against any sample: 0.16 (d3-mc-047 vs CCAR-F 1.2 Q4). No item has a shared run of 6 or more tokens, except d5-mc-030 with the generic distractor phrase 'model with a larger context window' (CCAR-F 1.2 Q12), already reviewed as generic in section 3.
+- Written to avoid the topics of two official samples on purpose: path-specific rules (d3-mc-048 asks why a glob does not match, not which mechanism to choose) and multi-pass review (d4-mc-035 is about an independent reviewer instance, not about splitting a large review). d2-mc-036 asks about parameter accuracy, not the first step to improve tool selection (compare dropped item d2-mc-001).
+- Facts about CLI flags and REVIEW.md checked against https://code.claude.com/docs/en/cli-reference and https://code.claude.com/docs/en/code-review-customize (18 December 2026).
+
+### New items
+
+| Item | Task (guide 1.2) | Topic |
+|---|---|---|
+| d3-mc-042 | 3.1 | CLAUDE.md vs permission rule vs hook (preference, prohibition, every-time action) |
+| d3-mc-043 | 3.1 | Deny permission rule instead of a CLAUDE.md prohibition |
+| d3-mc-044 | 3.1 | Hook vs permission rule for an action after every edit |
+| d3-mc-045 | 3.6 | --max-turns and --max-budget-usd for unattended runs |
+| d3-mc-046 | 3.6 | --append-system-prompt vs --system-prompt |
+| d3-mc-047 | 3.6 | REVIEW.md for review-only instructions |
+| d3-mc-048 | 3.3 | Path-scoped rule glob that does not match nested files |
+| d3-mc-049 | 3.5 | Interview pattern before implementation |
+| d3-mc-050 | 3.5 | Concrete input/output examples when prose fails |
+| d4-mc-035 | 4.6 | Independent review instance |
+| d5-mc-030 | 5.1 | Case-facts block, sliding window, fewer tool definitions |
+
+### Multiple-response items replaced
+
+Each rewrite keeps the scenario and the first correct option as the only correct answer; the second correct option was replaced by a new distractor, and the explanation was adjusted. The old ids are retired.
+
+| Old id | New id | Task |
+|---|---|---|
+| d1-mr-001 | d1-mc-038 | 1.1 |
+| d1-mr-002 | d1-mc-039 | 1.6 (was 1.4) |
+| d2-mr-001 | d2-mc-035 | 2.4 |
+| d2-mr-002 | d2-mc-036 | 2.1 (rewritten around parameter accuracy) |
+| d3-mr-001 | d3-mc-051 | 3.1 (was 3.2) |
+| d3-mr-002 | d3-mc-052 | 3.1 (was 3.4) |
+| d3-mr-003 | d3-mc-053 | 3.2 (was 3.3) |
+| d4-mr-001 | d4-mc-036 | 4.3 (was 4.2) |
+| d5-mr-001 | d5-mc-031 | 5.4 (was 5.1) |
+| d5-mr-002 | d5-mc-032 | 5.6 (was 5.4) |
+
+### Set aside, not deleted
+
+d4-mr-002 (silent prompt-cache invalidators) and d4-mc-029 (ordering a prompt for cache hits) test prompt caching details, which the CCAR-F guide lists as out of scope ("beyond knowing it exists"). Both stay in the file, carry the tag 'out of scope: prompt caching details (CCAR-F guide 1.2)' instead of a task tag, and d4-mr-002 stays a multiple-response item.
+
+### Retagging
+
+The task tags of the 1.0.0 file used the author's own task numbering in domains 3 and 4, which did not match the guide. All task tags now follow the task statements of CCAR-F guide 1.2; question text, options and answers of these items are unchanged.
+
+| Items | Old task | New task |
+|---|---|---|
+| d3-mc-007, 008, 009, 027, 028, 029 | 3.3 | 3.4 Plan mode vs direct execution |
+| d3-mc-010, 011, 012, 030, 031, 032 | 3.4 | 3.1 (Claude Code hooks as enforced configuration) |
+| d3-mc-019 | 3.2 | 3.1 |
+| d3-mc-014, 017 | 3.5 | 3.6 |
+| d3-mc-037, 038 | 3.6 | 3.6 (task name tag added) |
+| d3-mc-013, 033 | 3.5 | 2.3, domain changed to Tool Design & MCP Integration |
+| d3-mc-034, 035 | 3.5 | 1.3, domain changed to Agentic Architecture & Orchestration |
+| d3-mc-015 | 3.5 | 5.4, domain changed to Context Management & Reliability |
+| d3-mc-020 | 3.1 | 5.4, domain changed to Context Management & Reliability |
+| d3-mc-018 | 3.1 | 1.7, domain changed to Agentic Architecture & Orchestration |
+| d4-mc-004, 005, 006, 020, 021, 022 | 4.2 | 4.3 |
+| d4-mc-007, 008, 009, 023, 024, 025 | 4.3 | 4.4 |
+| d4-mc-010, 011, 012, 016, 026, 027, 028 | 4.4 | 4.5 |
+| d4-mc-002, 003, 018 | 4.1 | 4.2 |
+| d4-mc-015 | 4.5 | 4.2 |
+| d4-mc-013, 014, 030, 031 | 4.5 | 4.1 |
+
+Items moved to another domain keep their id, so the d<n> prefix of these ids no longer always matches the domain. The name tag next to each task tag was normalized for domains 3 and 4 (for example 'Plan Mode vs Direct Execution').
