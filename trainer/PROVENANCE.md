@@ -173,6 +173,8 @@ d4-mr-002 (silent prompt-cache invalidators) and d4-mc-029 (ordering a prompt fo
 - d3-mc-053: option A now uses disallowed-tools listing every available write-capable tool (for example Edit, Write, NotebookEdit, Bash, write-capable MCP tools) instead of a read-only allowed-tools list, because allowed-tools only pre-approves tools and does not block others.
 - d2-mc-036: the explanation now says an enum guides Claude, and strict tool use or application validation guarantees valid values.
 - d5-mc-032: option A now includes flagging uncited claims, because enabling citations does not force every sentence to carry one.
+- d3-mc-052 (explanation only): now says command hooks run outside the model's context, and prompt and agent hooks call a model as a separate evaluation, so the statement no longer implies all hooks are shell commands.
+- d2-mc-035 (explanation only): the note now says the MCP specification of 2026-07-28 is released (not a release candidate) and deprecates roots and sampling. The unsourced claim about which MCP revision the exam uses was removed.
 - README: the public Claude Academy sentence now says many courses (not all) end with a quiz and a certificate of completion.
 
 Technical sources for items that state product behavior (retrieved 2026-12-20):
@@ -182,6 +184,8 @@ Technical sources for items that state product behavior (retrieved 2026-12-20):
 | d3-mc-048 | paths frontmatter in .claude/rules takes a list of globs; tests/*.ts matches only files directly in tests/ | https://code.claude.com/docs/en/memory (Path-specific rules) |
 | d3-mc-053 | allowed-tools only pre-approves tools; disallowed-tools denies calls while the skill is active | https://code.claude.com/docs/en/skills (frontmatter reference) |
 | d2-mc-036 | enums guide tool inputs; strict tool use guarantees schema-valid inputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs |
+| d3-mc-052 | hook types: command, HTTP, MCP tool, prompt and agent hooks; prompt hooks send a single-turn evaluation to a model | https://code.claude.com/docs/en/hooks |
+| d2-mc-035 | the 2026-07-28 MCP specification is released and deprecates roots, sampling and logging (at least twelve months of support) | https://blog.modelcontextprotocol.io/posts/2026-07-28/ |
 | d4-mc-036 | JSON outputs (output_config.format) make the response follow the schema; strict tool use validates tool inputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs |
 
 ### Retagging

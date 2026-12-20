@@ -2451,7 +2451,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "Servers expose tools, resources and prompts. Sampling and roots flow the other way: sampling is a request from the server answered by the client's model, and roots are declared by the client to scope the server. D is not an MCP primitive. (Note: the 2026-07-28 spec RC deprecates roots and sampling; the exam is based on the earlier revision.)",
+      "explanation": "Servers expose tools, resources and prompts. Sampling and roots flow the other way: sampling is a request from the server answered by the client's model, and roots are declared by the client to scope the server. D is not an MCP primitive. (Note: the MCP specification released on 2026-07-28 deprecates roots and sampling; they keep working for at least twelve months.)",
       "difficulty": "medium",
       "tags": [
         "task 2.4",
@@ -3830,7 +3830,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "PreToolUse with exit code 2 is the blocking mechanism. PostToolUse (B) fires after execution: it can give feedback but cannot undo what already ran. Hooks are commands that run outside the model's context (C) and fire on lifecycle events, not on request from the model (D).",
+      "explanation": "PreToolUse with exit code 2 is the blocking mechanism. PostToolUse (B) fires after execution: it can give feedback but cannot undo what already ran. Command hooks are shell commands that run outside the model's context (C); prompt and agent hooks do call a model, but as a separate evaluation, not inside Claude's conversation. All hook types fire on lifecycle events, not on request from the model (D).",
       "difficulty": "medium",
       "tags": [
         "task 3.1",
