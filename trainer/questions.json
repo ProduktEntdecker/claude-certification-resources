@@ -2486,7 +2486,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "Enum constraints and per-property descriptions in the schema prevent malformed parameters at the source. A classifier (B) is a workaround, five near-identical tools (C) make selection harder, and blind retries (D) repeat the same mistake without new information.",
+      "explanation": "An enum and per-property descriptions in the schema tell Claude exactly which values are valid, which fixes the problem at the source; to guarantee valid inputs, add strict tool use (strict: true) or validate in the application. A classifier (B) is a workaround, five near-identical tools (C) make selection harder, and blind retries (D) repeat the same mistake without new information.",
       "difficulty": "medium",
       "tags": [
         "task 2.1",
@@ -3847,7 +3847,7 @@
       "options": [
         {
           "key": "A",
-          "text": "context: fork together with allowed-tools restricted to read-only tools (Read, Grep, Glob)."
+          "text": "context: fork together with disallowed-tools listing the tools that can change files (Edit, Write, Bash)."
         },
         {
           "key": "B",
@@ -3865,7 +3865,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "context: fork keeps the heavy reading out of the main conversation, and a read-only allowed-tools list enforces that the skill cannot modify files. argument-hint and paths (B) are not isolation or permission mechanisms (paths frontmatter belongs to .claude/rules/ files). C isolates context but does not restrict tools. D leaves the write tool available and relies on an instruction.",
+      "explanation": "context: fork keeps the heavy reading out of the main conversation, and disallowed-tools makes Claude Code deny calls to the listed tools while the skill runs. allowed-tools only pre-approves tools; it does not block tools the user's permissions already allow. argument-hint and paths (B) are not isolation or permission mechanisms. C isolates context but does not restrict tools. D pre-approves the write tool and relies on an instruction.",
       "difficulty": "medium",
       "tags": [
         "task 3.2",
@@ -6376,7 +6376,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Enable citations on the document blocks so responses carry machine-checkable source spans."
+          "text": "Enable citations on the document blocks and flag any claim in the response that carries no citation."
         },
         {
           "key": "B",
@@ -6394,7 +6394,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "Citations make the claim-to-source mapping a structural property of the system, verifiable without trusting the model (provenance metadata carried through retrieval does the same). Exhortations (B), self-reported confidence (C) and sources recalled after the fact (D) are unenforced and unreliable.",
+      "explanation": "Citations return machine-checkable source spans, so the claim-to-source mapping becomes a property of the system that can be verified without trusting the model (provenance metadata carried through retrieval does the same). Enabling them does not force every sentence to be cited, so the coverage check is part of the design. Exhortations (B), self-reported confidence (C) and sources recalled after the fact (D) are unenforced and unreliable.",
       "difficulty": "medium",
       "tags": [
         "task 5.6",

@@ -170,6 +170,9 @@ d4-mr-002 (silent prompt-cache invalidators) and d4-mc-029 (ordering a prompt fo
 - Retired ids (the ten multiple-response items above): trainer/index.html now drops retired questions from an unfinished saved mock exam instead of discarding the whole exam, so returning learners can still resume and submit it.
 - Out-of-scope items (d4-mr-002, d4-mc-029): trainer/index.html now leaves items whose tags start with "out of scope" out of mock exam draws, so a mock never contains the multiple-response item or prompt caching details. Both stay available in practice mode. A saved unfinished mock drops them on resume as well.
 - d4-mc-036: option A is now JSON outputs (output_config.format), the response-level part of structured outputs. The first draft named strict: true alone, which validates tool inputs but does not stop a prose answer; forced tool_choice was considered but has model and thinking-mode restrictions.
+- d3-mc-053: option A now uses disallowed-tools (Edit, Write, Bash) instead of a read-only allowed-tools list, because allowed-tools only pre-approves tools and does not block others.
+- d2-mc-036: the explanation now says an enum guides Claude, and strict tool use or application validation guarantees valid values.
+- d5-mc-032: option A now includes flagging uncited claims, because enabling citations does not force every sentence to carry one.
 - README: the public Claude Academy sentence now says many courses (not all) end with a quiz and a certificate of completion.
 
 Technical sources for items that state product behavior (retrieved 2026-12-20):
@@ -177,6 +180,8 @@ Technical sources for items that state product behavior (retrieved 2026-12-20):
 | Item | Claim | Source |
 |---|---|---|
 | d3-mc-048 | paths frontmatter in .claude/rules takes a list of globs; tests/*.ts matches only files directly in tests/ | https://code.claude.com/docs/en/memory (Path-specific rules) |
+| d3-mc-053 | allowed-tools only pre-approves tools; disallowed-tools denies calls while the skill is active | https://code.claude.com/docs/en/skills (frontmatter reference) |
+| d2-mc-036 | enums guide tool inputs; strict tool use guarantees schema-valid inputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs |
 | d4-mc-036 | JSON outputs (output_config.format) make the response follow the schema; strict tool use validates tool inputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs |
 
 ### Retagging
