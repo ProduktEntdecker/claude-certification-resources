@@ -3847,7 +3847,7 @@
       "options": [
         {
           "key": "A",
-          "text": "context: fork together with disallowed-tools listing every available tool that can change files (for example Edit, Write, Bash and any write-capable MCP tools)."
+          "text": "context: fork together with disallowed-tools listing every available tool that can change files (for example Edit, Write, NotebookEdit, Bash and any write-capable MCP tools)."
         },
         {
           "key": "B",
@@ -3865,7 +3865,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "context: fork keeps the heavy reading out of the main conversation, and disallowed-tools makes Claude Code deny calls to the listed tools while the skill runs. allowed-tools only pre-approves tools; it does not block tools the user's permissions already allow. argument-hint and paths (B) are not isolation or permission mechanisms. C isolates context but does not restrict tools. D pre-approves the write tool and relies on an instruction.",
+      "explanation": "context: fork keeps the heavy reading out of the main conversation, and disallowed-tools makes Claude Code deny calls to the listed tools while the skill runs; the list must name every tool that can change files. allowed-tools only pre-approves tools; it does not block tools the user's permissions already allow. argument-hint and paths (B) are not isolation or permission mechanisms. C isolates context but does not restrict tools. D pre-approves the write tool and relies on an instruction.",
       "difficulty": "medium",
       "tags": [
         "task 3.2",
